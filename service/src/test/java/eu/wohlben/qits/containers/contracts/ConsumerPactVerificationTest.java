@@ -35,9 +35,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
  * pins that jar as a test dependency, and qits-maintenance bumps the pin when the consumer releases
  * a changed pact. {@link ClasspathPactLoader} finds them all.
  *
- * <p><b>Pinned</b> (service/pom.xml, test scope): qits-bootstrap-cli, qits-orchestrator-service and
- * qits-projects-service. The retired Java qits-workspaces-service is no longer pinned (qits-3336),
- * and qits-workspaces-goservice does not call this service. {@link ClasspathPactLoader#REQUIRED} is
+ * <p><b>Pinned</b> (service/pom.xml, test scope): qits-bootstrap-cli and qits-orchestrator-service.
+ * The retired Java qits-workspaces-service (qits-3336) and qits-projects-service (qits-3398) are no
+ * longer pinned, and their Go successors do not call this service. {@link ClasspathPactLoader#REQUIRED} is
  * true, so an empty classpath fails rather than skipping: a provider whose pinned pacts vanished has
  * lost its dependency.
  *

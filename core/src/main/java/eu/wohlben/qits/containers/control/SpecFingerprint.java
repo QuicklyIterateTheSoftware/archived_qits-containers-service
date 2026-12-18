@@ -86,7 +86,10 @@ final class SpecFingerprint {
    * build-time registration only a native binary could prove — and a binary that got it wrong would
    * move every stored hash on the estate and recreate every container.
    */
-  private static final List<String> LATE_COMPONENTS = List.of("dns", "extraNetworks");
+  // devices and groupAdd: qits-containers-javalib's ContainerSpec gains them for epic qits-2397
+  // (qits-4169). Listed here before that jar arrives, so its bump moves no stored hash.
+  private static final List<String> LATE_COMPONENTS =
+      List.of("dns", "extraNetworks", "devices", "groupAdd");
 
   private SpecFingerprint() {}
 

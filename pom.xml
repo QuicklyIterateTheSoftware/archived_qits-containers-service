@@ -142,7 +142,7 @@
              and ConsumerPactVerificationTest loads every one off the test classpath. Exact, never a
              range: qits-maintenance bumps each when its consumer releases a changed pact. -->
         <qits.bootstrap-cli-pacts-qits-containers-service.version>2026.1018.185226</qits.bootstrap-cli-pacts-qits-containers-service.version>
-        <qits.orchestrator-service-pacts-qits-containers-service.version>2026.1210.203817</qits.orchestrator-service-pacts-qits-containers-service.version>
+        <qits.orchestrator-goservice-pacts-qits-containers-service.version>2026.1219.133324</qits.orchestrator-goservice-pacts-qits-containers-service.version>
 
         <!-- The docker layer: the spec types, the label namespace, the argv, the process runner, the
              driver and the pure GC decisions, released out of qits-containers-javalib
@@ -250,8 +250,8 @@
             <dependency>
                 <!-- Test scope in `service`: a consumer's pact, verified by ConsumerPactVerificationTest. -->
                 <groupId>${project.groupId}</groupId>
-                <artifactId>qits-orchestrator-service-pacts-qits-containers-service</artifactId>
-                <version>${qits.orchestrator-service-pacts-qits-containers-service.version}</version>
+                <artifactId>qits-orchestrator-goservice-pacts-qits-containers-service</artifactId>
+                <version>${qits.orchestrator-goservice-pacts-qits-containers-service.version}</version>
             </dependency>
             <dependency>
                 <groupId>io.zonky.test</groupId>

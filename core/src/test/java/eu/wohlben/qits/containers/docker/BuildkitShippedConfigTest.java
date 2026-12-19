@@ -19,10 +19,10 @@ import org.junit.jupiter.api.Test;
  * restored to that file and every assertion in that suite would still pass.
  *
  * <p><b>What is being guarded</b> (qits-1409, feature qits-1406). The builder dials the edge like
- * every target's builder: the platform's registry and mirror at {@code registry.qits.<domain>} and
- * {@code mirror.qits.<domain>} over TLS, and the three bare upstream registries mapped onto the
- * mirror's edge namespaces. No endpoint names a wire alias, none carries {@code QITS_ENVIRONMENT},
- * and none is granted plain HTTP. A restored {@code <env>-qits-mirror:8080} rewrite fails here.
+ * every target's builder: the platform's registry at {@code registry.qits.<domain>} over TLS,
+ * and the three bare upstream registries mapped onto its pull-through namespaces. No endpoint
+ * names a wire alias, none carries {@code QITS_ENVIRONMENT}, and none is granted plain HTTP. A
+ * restored {@code <env>-qits-mirror:8080} rewrite fails here.
  *
  * <p>The assertions are on the RESOLVED strings, and the last one on the raw text, because a
  * domain typed in rather than derived would resolve identically on this suite.
@@ -45,12 +45,12 @@ class BuildkitShippedConfigTest {
 
     assertEquals(
         List.of(
-            "quay.io=mirror.qits." + DOMAIN + "/quay",
-            "registry.access.redhat.com=mirror.qits." + DOMAIN + "/redhat",
-            "docker.io=mirror.qits." + DOMAIN + "/hub"),
+            "quay.io=registry.qits." + DOMAIN + "/quay",
+            "registry.access.redhat.com=registry.qits." + DOMAIN + "/redhat",
+            "docker.io=registry.qits." + DOMAIN + "/hub"),
         mirrors,
-        "every upstream maps onto the mirror's edge host; the platform's own two names need no"
-            + " entry, they are pulled from directly");
+        "every upstream maps onto the registry's pull-through namespaces; the platform's own name"
+            + " needs no entry, it is pulled from directly");
   }
 
   @Test
@@ -64,7 +64,7 @@ class BuildkitShippedConfigTest {
   void theDomainIsDERIVEDAndNoAliasOrTierIsWrittenDown() {
     String raw = rawProperty(MIRRORS);
     assertTrue(
-        raw.contains("mirror.qits.${QITS_DOMAIN}/"), "the domain must be derived, not typed: " + raw);
+        raw.contains("registry.qits.${QITS_DOMAIN}/"), "the domain must be derived, not typed: " + raw);
     assertFalse(raw.contains("QITS_ENVIRONMENT"), "no peer address carries the tier: " + raw);
     assertFalse(raw.contains(":8080"), "no wire alias: " + raw);
   }

@@ -11,7 +11,8 @@ userflows: qits-containers
 # JWKS reads), is published for qits-idp-service to verify; `IdpPactTest` writes it.
 contracts:
   application: qits-containers
-  golden-masters: { from: golden-masters/, packages: [maven, npm] }
+  # Go too (qits-4212): qits-orchestrator-goservice writes its consumer pact from them.
+  golden-masters: { from: golden-masters/, packages: [maven, npm, go] }
   # The entity exposure map EntityExposureTest keeps current (qits-1945), bundled as entities.json
   # in @contracts/qits-containers by contract-docs.
   entities: docs/entities.json

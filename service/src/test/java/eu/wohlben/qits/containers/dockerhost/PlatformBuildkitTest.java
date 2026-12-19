@@ -42,7 +42,7 @@ public class PlatformBuildkitTest {
     buildkit.network = "qits-net";
     buildkit.registryMirrors =
         List.of(
-            "quay.io=mirror.qits.example.test/quay", "docker.io=mirror.qits.example.test/hub");
+            "quay.io=registry.qits.example.test/quay", "docker.io=registry.qits.example.test/hub");
     buildkit.httpRegistries = Optional.of(List.of("plain-registry.example.test:5000"));
     buildkit.keepStorageBytes = 20_000_000_000L;
     buildkit.cpus = "4";
@@ -215,9 +215,9 @@ public class PlatformBuildkitTest {
         [dns]
           nameservers = ["127.0.0.11"]
         [registry."quay.io"]
-          mirrors = ["mirror.qits.example.test/quay"]
+          mirrors = ["registry.qits.example.test/quay"]
         [registry."docker.io"]
-          mirrors = ["mirror.qits.example.test/hub"]
+          mirrors = ["registry.qits.example.test/hub"]
         [registry."plain-registry.example.test:5000"]
           http = true
         """,

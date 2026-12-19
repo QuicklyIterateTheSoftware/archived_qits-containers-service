@@ -201,7 +201,7 @@
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>qits-orchestrator-service-pacts-qits-containers-service</artifactId>
+            <artifactId>qits-orchestrator-goservice-pacts-qits-containers-service</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
